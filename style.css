@@ -5,6 +5,7 @@
     --bg-color: #1a1a1a;
     --card-bg: #2d2d2d;
     --max-width: 1200px;
+    --header-height: 72px;
     font-family: Arial, sans-serif;
 }
 
@@ -29,7 +30,11 @@ body {
 .site-header {
     background: var(--header-bg);
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
 }
 
 .header-content {
@@ -81,8 +86,8 @@ button, .chip{
 }
 .layout {
     display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 2rem;
+    grid-template-columns: 1fr 250px;
+    gap: 1.5rem;
     padding: 0 1rem;
 }
 
@@ -128,6 +133,12 @@ summary{list-style:none;cursor:pointer;color:var(--accent);font-weight:600}
     padding: 1.5rem;
     border-radius: 4px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    position: sticky;
+    /* keep the sidebar below the sticky header */
+    top: calc(var(--header-height) + 0.5rem);
+    height: fit-content;
+    max-height: calc(100vh - (var(--header-height) + 1rem));
+    overflow-y: auto;
 }
 
 .sidebar h3 {
@@ -160,25 +171,51 @@ summary{list-style:none;cursor:pointer;color:var(--accent);font-weight:600}
     cursor: pointer;
 }
 
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
+.recent-updates {
+    margin-top: 8px;
+    padding-left: 16px;
+    list-style-type: disc;
 }
 
-.tag {
-    background: #333;
+.recent-updates li {
+    margin-bottom: 12px;
     color: var(--text-color);
-    padding: 0.25rem 0.75rem;
-    border-radius: 15px;
     font-size: 0.9rem;
-    cursor: pointer;
 }
 
-.tag:hover {
-    background: var(--header-bg);
-    color: white;
+.recent-updates .read-more {
+    display: block;
+    color: var(--header-bg);
+    font-size: 0.85rem;
+    text-decoration: none;
+    margin-top: 4px;
+    margin-left: -4px;
+}
+
+.recent-updates .read-more:hover {
+    text-decoration: underline;
+}
+
+.categories-list {
+    list-style: disc;
+    padding-left: 1.2rem;
+    color: var(--text-color);
+}
+
+.categories-list li {
+    margin-bottom: 1rem;
+}
+
+.categories-list a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+}
+
+.categories-list .read-more {
+    color: var(--header-bg);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
 }
 
 footer {
