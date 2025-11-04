@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RPG Chronicles — Portal</title>
+    <meta name="description" content="RPG Chronicles: Dicas, análises, homebrew e histórias para RPGs de mesa." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <div class="header-content">
+                <h1 class="site-title">RPG Chronicles</h1>
+                <nav class="main-nav" role="navigation" aria-label="Navegação principal">
+                    <div class="nav-items">
+                        <a href="main.html" class="nav-item active">Início</a>
+                        <a href="pathfinder.html" class="nav-item">Pathfinder 2e</a>
+                        <a href="mothership.html" class="nav-item">Mothership 1e</a>
+                        <a href="lancer.html" class="nav-item">LANCER RPG</a>
+                        <a href="cain.html" class="nav-item">CAIN</a>
+                        <a href="vampire.html" class="nav-item">Vampiro: A Máscara</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div class="wrap">
+
+        <div class="layout">
+            <main>
+                <section aria-labelledby="latest">
+                    <h2 id="latest" style="font-size:16px;margin:0 0 12px 0">Últimas postagens</h2>
+                    <div class="posts" id="posts">
+                        <!-- Post Pathfinder -->
+                        <article class="post" data-tags="guia,pathfinder,iniciante" data-title="Um guia rápido de como rodar a Beginners Box">
+                            <div class="meta">
+                                <time datetime="2025-11-04">4 Nov 2025</time>
+                                <span class="category">Guias</span>
+                            </div>
+                            <img src="pathfinder-cover.jpg" alt="Heróis enfrentando um dragão verde" style="width: 100%; height: auto; margin-bottom: 1rem; border-radius: 4px;">
+                            <h2 class="post-title">Um guia rápido de como rodar a Beginners Box</h2>
+                            <p class="excerpt">Aprenda como mestrar sua primeira aventura de Pathfinder 2e usando a Beginners Box, o kit inicial perfeito para novos jogadores e mestres.</p>
+                            <details>
+                                <summary>Ler mais</summary>
+                                <p>A Beginners Box de Pathfinder Segunda Edição é uma excelente porta de entrada para o sistema. Neste guia, vamos cobrir:</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+                                    <li>Como preparar a aventura em menos de 30 minutos</li>
+                                    <li>Dicas para explicar as regras básicas aos jogadores</li>
+                                    <li>Sugestões para tornar os combates mais dinâmicos</li>
+                                    <li>Próximos passos após concluir a aventura inicial</li>
+                                </ul>
+                            </details>
+                        </article>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="sidebar" aria-labelledby="sidebar-heading">
+                <h3 id="sidebar-heading" style="margin-top:0">Explorar</h3>
+                <div class="search">
+                    <input id="search" type="search" placeholder="Buscar posts ou tags..." aria-label="Buscar posts">
+                    <button id="clearSearch" title="Limpar">Limpar</button>
+                </div>
+                <div style="margin-bottom:12px">
+                    <strong style="font-size:13px">Categorias</strong>
+                    <div class="tags" id="categories">
+                        <button class="tag" data-filter="Análises">Análises</button>
+                        <button class="tag" data-filter="Guias">Guias</button>
+                        <button class="tag" data-filter="Histórias">Histórias</button>
+                        <button class="tag" data-filter="Homebrew">Homebrew</button>
+                        <button class="tag" data-filter="all">Todos</button>
+                    </div>
+                </div>
+                <div>
+                    <strong style="font-size:13px">Tags rápidas</strong>
+                    <div class="tags" id="quickTags">
+                        <button class="tag" data-tag="combate">combate</button>
+                        <button class="tag" data-tag="magia">magia</button>
+                        <button class="tag" data-tag="historia">história</button>
+                        <button class="tag" data-tag="homebrew">homebrew</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer>
+            <div>© 2025 RPG Chronicles — Feito para entusiastas de RPG de mesa</div>
+        </footer>
+    </div>
+
+    <script>
+        // Minimal interactive behaviors: theme toggle, search, filters
+        (function(){
+            const root = document.documentElement;
+            const toggle = document.getElementById('toggleTheme');
+            toggle.addEventListener('click', () => {
+                const light = root.getAttribute('data-theme') === 'light';
+                if(light) root.removeAttribute('data-theme');
+                else root.setAttribute('data-theme','light');
+                // simple visual switch (invert colors for demo)
+                if(!light){
+                    document.documentElement.style.setProperty('--bg','#f6f8fb');
+                    document.documentElement.style.setProperty('--card','#ffffff');
+                    document.documentElement.style.setProperty('--muted','#4b5563');
+                    document.documentElement.style.setProperty('--accent','#c2410c');
+                    document.body.style.color = '#042028';
+                } else {
+                    document.documentElement.style.removeProperty('--bg');
+                    document.documentElement.style.removeProperty('--card');
+                    document.documentElement.style.removeProperty('--muted');
+                    document.documentElement.style.removeProperty('--accent');
+                    document.body.style.color = '';
+                }
+            });
+
+            const posts = Array.from(document.querySelectorAll('.post'));
+            const search = document.getElementById('search');
+            const clear = document.getElementById('clearSearch');
+
+            function filter(q){
+                const query = (q||'').trim().toLowerCase();
+                posts.forEach(p=>{
+                    const title = p.dataset.title || '';
+                    const tags = p.dataset.tags || '';
+                    const visible = !query || title.toLowerCase().includes(query) || tags.toLowerCase().includes(query);
+                    p.style.display = visible ? '' : 'none';
+                });
+            }
+
+            search.addEventListener('input', e => filter(e.target.value));
+            clear.addEventListener('click', ()=>{ search.value=''; filter(''); });
+
+            // Category buttons
+            document.getElementById('categories').addEventListener('click', e=>{
+                const btn = e.target.closest('button');
+                if(!btn) return;
+                const cat = btn.dataset.filter;
+                if(cat === 'all') posts.forEach(p=>p.style.display='');
+                else posts.forEach(p=>{
+                    const pcat = p.querySelector('.category')?.textContent || '';
+                    p.style.display = (pcat === cat) ? '' : 'none';
+                });
+            });
+
+            // Quick tags
+            document.getElementById('quickTags').addEventListener('click', e=>{
+                const btn = e.target.closest('button');
+                if(!btn) return;
+                const tag = btn.dataset.tag;
+                posts.forEach(p=>{
+                    const tags = p.dataset.tags.split(',');
+                    p.style.display = tags.includes(tag) ? '' : 'none';
+                });
+            });
+        })();
+    </script>
+</body>
+</html></article>
